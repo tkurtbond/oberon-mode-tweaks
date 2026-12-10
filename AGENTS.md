@@ -9,7 +9,7 @@ C-M-e, C-M-h, C-x n d) and imenu support for nested and type-bound procedures. R
 - `oberon-defun.el`: all the code. It hooks in via `oberon-mode-hook` and `[remap ...]` in
   `oberon-mode-map`.
 - `oberon-pocls.el`: optional eglot connection to pocls (the poc language server,
-  developed in `~/Repos/Oberon/pocls`, not yet published). It adds `oberon-mode` to
+  developed in `~/Repos/Oberon/pocls`, public at https://github.com/tkurtbond/pocls). It adds `oberon-mode` to
   `eglot-server-programs`, calls `eglot-ensure` from `oberon-mode-hook`, and by default
   makes eglot stay out of imenu (buffer-local `eglot-stay-out-of`).
 - `Example.Mod`: Oberon test module. It has records with type-bound procedures, nested

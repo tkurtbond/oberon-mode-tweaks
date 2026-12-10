@@ -150,8 +150,8 @@ Old file (f1 at L8-20, f2 L9-12, f3 L13-16, end of file 28):
   handled correctly.
 
 ## oberon-pocls.el (added 2026-12-09)
-Optional eglot glue for pocls, the language server for poc (developed in
-`~/Repos/Oberon/pocls`; see its `README.md`, `PLAN.md` and `tools/try-eglot.el`). The
+Optional eglot glue for pocls, the language server for poc (https://github.com/tkurtbond/pocls,
+developed in `~/Repos/Oberon/pocls`; see its `README.md`, `PLAN.md` and `tools/try-eglot.el`). The
 design was chosen over forking `oberon.el`: the mode stays as MELPA ships it, this repo holds
 the Emacs glue, and pocls stays editor-neutral.
 
@@ -164,7 +164,7 @@ the Emacs glue, and pocls stays editor-neutral.
   calls `my-obn-imenu-create-index` directly, so it is unaffected either way.)
 
 Verified in batch Emacs 30.2 on a copy of `Example.Mod` (in `/usr/local/sw/tmp`, removed
-afterwards), with pocls 0.1.0 and poc 0.10.0:
+afterwards), with pocls 0.1.0 and poc 0.19.0:
 - eglot manages the buffer; byte-compiling gives no warnings.
 - Default: imenu gives `(VAR r: R1) Print`, `(VAR r: R2) Print`, `f1`, `f1.f2`, `f1.f3`.
   With `oberon-pocls-use-server-imenu` t: pocls's outline (`Example` with children).
