@@ -41,6 +41,9 @@ Comments (including nested `(* … *)`) and strings are skipped when looking for
 - Starts eglot with pocls in every `oberon-mode` buffer, so poc's errors show as you type
   (flymake), hover shows declarations (eldoc), and **M-.** goes to definitions, including
   ones in imported modules.
+- When an imported module's source is not found (a library in poc's installation has
+  none), **M-.** opens the read-only `M.Def` interface that pocls writes; eglot is not
+  started in it, so it gets no second pocls.
 - Leaves imenu alone by default, so **M-x imenu** keeps the index above. Set
   `oberon-pocls-use-server-imenu` to use pocls's outline instead.
 - Options (`M-x customize-group RET oberon-pocls`): `oberon-pocls-command` (default

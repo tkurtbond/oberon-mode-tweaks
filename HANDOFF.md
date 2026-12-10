@@ -162,6 +162,10 @@ the Emacs glue, and pocls stays editor-neutral.
   to a buffer-local `eglot-stay-out-of`, so eglot never wraps
   `imenu-create-index-function` and oberon-defun.el's index stays. (The Oberon → Index menu
   calls `my-obn-imenu-create-index` directly, so it is unaffected either way.)
+- No `eglot-ensure` in a buffer that begins with `(* pocls: `: that is an `M.Def` interface
+  pocls wrote from `poc -show-module` for a module with no source, opened by M-.; pocls
+  never checks it, so a second server for its directory would be useless. Tested in batch:
+  `Out.Def` gets oberon-mode without `eglot-ensure`, `A.Mod` still gets it.
 
 Verified in batch Emacs 30.2 on a copy of `Example.Mod` (in `/usr/local/sw/tmp`, removed
 afterwards), with pocls 0.1.0 and poc 0.19.0:
