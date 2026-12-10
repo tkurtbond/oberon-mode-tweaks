@@ -9,6 +9,9 @@ indented, nested and type-bound procedures. The package itself is not
 modified; everything is done from user code through hooks and key
 remaps.
 
+`oberon-pocls.el` connects `oberon-mode` to pocls, the language server
+for `poc`, through eglot. It is separate and optional.
+
 ## Features
 
 - **C-M-a** (`beginning-of-defun`): moves back to the previous `PROCEDURE` heading, even
@@ -32,6 +35,20 @@ remaps.
 Comments (including nested `(* … *)`) and strings are skipped when looking for
 `PROCEDURE`, `MODULE` and `END`.
 
+### oberon-pocls.el
+
+- Starts eglot with pocls in every `oberon-mode` buffer, so poc's errors show as you type
+  (flymake), hover shows declarations (eldoc), and **M-.** goes to definitions, including
+  ones in imported modules.
+- Leaves imenu alone by default, so **M-x imenu** keeps the index above. Set
+  `oberon-pocls-use-server-imenu` to use pocls's outline instead.
+- Options (`M-x customize-group RET oberon-pocls`): `oberon-pocls-command` (default
+  `("pocls")`), `oberon-pocls-start-automatically` (default on; off means start it with
+  `M-x eglot`), and `oberon-pocls-use-server-imenu` (default off).
+
+pocls's own settings (import path, extra poc arguments, `-strict`) go in a `.pocls.json`
+at the project's root or in `eglot-workspace-configuration`; see pocls's README.
+
 ## Installation
 
 Install the `oberon` package, then load this file after it, for example:
@@ -45,6 +62,16 @@ Or put `oberon-defun.el` on your `load-path` and `(load "oberon-defun")`. It set
 in `oberon-mode-hook` and in `oberon-mode-map`. Buffers that are already in `oberon-mode`
 need `M-x oberon-mode` again to pick up the hook settings.
 
+For pocls, install it (it needs `poc` on `PATH`) and load `oberon-pocls.el` the same way:
+
+```elisp
+(with-eval-after-load "oberon"
+  (load "/path/to/oberon-defun.el")
+  (load "/path/to/oberon-pocls.el"))
+```
+
+It needs eglot, which is built into Emacs 29 and later.
+
 ## Limitations
 
 - A `PROCEDURE` heading must be the first thing on its line.
@@ -55,7 +82,8 @@ need `M-x oberon-mode` again to pick up the hook settings.
 
 ## Files
 
-- `oberon-defun.el`: the code.
+- `oberon-defun.el`: the defun motion and imenu code.
+- `oberon-pocls.el`: the eglot connection to pocls.
 - `LICENSE`: the GNU GPL, version 3.
 - `Example.Mod`: a test module with records, type-bound procedures, nested procedures and
   a module body. It is written for the Peaseblossom Oberon Compiler (`poc`); Vishap Oberon

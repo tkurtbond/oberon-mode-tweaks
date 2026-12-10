@@ -149,6 +149,29 @@ Old file (f1 at L8-20, f2 L9-12, f3 L13-16, end of file 28):
   Comments, strings, the forward declaration, procedure types and `END UNTIL` were all
   handled correctly.
 
+## oberon-pocls.el (added 2026-12-09)
+Optional eglot glue for pocls, the language server for poc (developed in
+`~/Repos/Oberon/pocls`; see its `README.md`, `PLAN.md` and `tools/try-eglot.el`). The
+design was chosen over forking `oberon.el`: the mode stays as MELPA ships it, this repo holds
+the Emacs glue, and pocls stays editor-neutral.
+
+- `oberon-pocls-command` (default `("pocls")`) is returned by a contact function, so a
+  change takes effect on the next `M-x eglot` without reloading.
+- `oberon-pocls-start-automatically` (default t): `eglot-ensure` from `oberon-mode-hook`.
+- `oberon-pocls-use-server-imenu` (default nil): when nil, `oberon-mode-hook` adds `imenu`
+  to a buffer-local `eglot-stay-out-of`, so eglot never wraps
+  `imenu-create-index-function` and oberon-defun.el's index stays. (The Oberon → Index menu
+  calls `my-obn-imenu-create-index` directly, so it is unaffected either way.)
+
+Verified in batch Emacs 30.2 on a copy of `Example.Mod` (in `/usr/local/sw/tmp`, removed
+afterwards), with pocls 0.1.0 and poc 0.10.0:
+- eglot manages the buffer; byte-compiling gives no warnings.
+- Default: imenu gives `(VAR r: R1) Print`, `(VAR r: R2) Print`, `f1`, `f1.f2`, `f1.f3`.
+  With `oberon-pocls-use-server-imenu` t: pocls's outline (`Example` with children).
+- Hover on `Out.Card` gives `PROCEDURE Card*(x: SYSTEM.CARD64; n: HUGEINT);`.
+- Changing `Out.Card` to `Out.Cardx`, unsaved, gives the flymake diagnostic
+  `undeclared identifier: Out.Cardx`.
+
 ## Known limits / possible next steps
 - From a procedure's own VAR section (not its heading line), C-M-e goes to the end of its
   first nested procedure, not its own end. This follows from rule 2, which is also why module
