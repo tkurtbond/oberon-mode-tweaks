@@ -166,6 +166,16 @@ the Emacs glue, and pocls stays editor-neutral.
   pocls wrote from `poc -show-module` for a module with no source, opened by M-.; pocls
   never checks it, so a second server for its directory would be useless. Tested in batch:
   `Out.Def` gets oberon-mode without `eglot-ensure`, `A.Mod` still gets it.
+- One server per project: `oberon-mode` (MELPA's) runs its hook with `run-hooks`, not
+  `run-mode-hooks`, so `after-change-major-mode-hook` never runs in its buffers, and with it
+  eglot's `eglot--maybe-activate-editing-mode`, which joins a newly visited file to its
+  project's server. `eglot-ensure` then sees an unmanaged buffer and starts another server:
+  one per file opened, reverted or put in `oberon-mode` again (an Emacs had four for one
+  project). The hook now calls `eglot--maybe-activate-editing-mode` itself before
+  `eglot-ensure` (a no-op when there is no server yet). Tested in batch Emacs 30.2 on a copy
+  of besm2_cg_po: three files opened, a revert and `oberon-mode` again gave 5 servers
+  before, 1 after. (The same missing hook is why global minor modes such as
+  `global-font-lock-mode` skip oberon buffers, and why `init.el` turns font-lock on.)
 
 Verified in batch Emacs 30.2 on a copy of `Example.Mod` (in `/usr/local/sw/tmp`, removed
 afterwards), with pocls 0.1.0 and poc 0.19.0:
