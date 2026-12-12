@@ -44,6 +44,10 @@ Comments (including nested `(* … *)`) and strings are skipped when looking for
 - When an imported module's source is not found (a library in poc's installation has
   none), **M-.** opens the read-only `M.Def` interface that pocls writes; eglot is not
   started in it, so it gets no second pocls.
+- **C-c C-r** (`oberon-pocls-rename-across-project`) renames the name at point, exported
+  or not, in every module of the project that names it: it lists the modules and the
+  places in each and asks first. **M-x eglot-rename** stays within one module, and pocls
+  refuses it for an exported name. Needs a poc that writes a name index.
 - Leaves imenu alone by default, so **M-x imenu** keeps the index above. Set
   `oberon-pocls-use-server-imenu` to use pocls's outline instead.
 - Options (`M-x customize-group RET oberon-pocls`): `oberon-pocls-command` (default
