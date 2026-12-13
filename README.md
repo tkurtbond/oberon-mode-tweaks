@@ -48,10 +48,16 @@ Comments (including nested `(* … *)`) and strings are skipped when looking for
   or not, in every module of the project that names it: it lists the modules and the
   places in each and asks first. **M-x eglot-rename** stays within one module, and pocls
   refuses it for an exported name. Needs a poc that writes a name index.
+- Starts pocls, in Python, or poclso, the same server in Oberon-2
+  (`oberon-pocls-server`); **M-x oberon-pocls-choose-server** switches the current project
+  to the other. A server that exits without being asked to (poclso stops on a trap) is
+  started again by eglot, when it had run for `eglot-autoreconnect` seconds (3 by default).
 - Leaves imenu alone by default, so **M-x imenu** keeps the index above. Set
   `oberon-pocls-use-server-imenu` to use pocls's outline instead.
-- Options (`M-x customize-group RET oberon-pocls`): `oberon-pocls-command` (default
-  `("pocls")`), `oberon-pocls-start-automatically` (default on; off means start it with
+- Options (`M-x customize-group RET oberon-pocls`): `oberon-pocls-server` (`pocls`, the
+  default, or `poclso`), `oberon-pocls-command` (default nil: the server
+  `oberon-pocls-server` names; set, it is started instead),
+  `oberon-pocls-start-automatically` (default on; off means start it with
   `M-x eglot`), and `oberon-pocls-use-server-imenu` (default off).
 
 pocls's own settings (import path, extra poc arguments, `-strict`) go in a `.pocls.json`

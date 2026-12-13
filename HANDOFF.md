@@ -155,8 +155,17 @@ developed in `~/Repos/Oberon/pocls`; see its `README.md`, `PLAN.md` and `tools/t
 design was chosen over forking `oberon.el`: the mode stays as MELPA ships it, this repo holds
 the Emacs glue, and pocls stays editor-neutral.
 
-- `oberon-pocls-command` (default `("pocls")`) is returned by a contact function, so a
-  change takes effect on the next `M-x eglot` without reloading.
+- `oberon-pocls-command` (default nil since 2026-12-13, was `("pocls")`), else
+  `oberon-pocls-server` (`pocls` or `poclso`, pocls's D4.8f) as a program name, is returned
+  by a contact function, so a change takes effect on the next `M-x eglot` without reloading.
+  `M-x oberon-pocls-choose-server` sets `oberon-pocls-server`, shuts the current project's
+  server down and starts the other (it says so and does nothing more while
+  `oberon-pocls-command` is set).
+- A dead server is restarted by eglot itself: `eglot--on-shutdown` reconnects when the
+  shutdown was not requested and `eglot-autoreconnect` (default 3) seconds have passed since
+  it connected, so no code here does it. Tested in batch Emacs 30.2 (2026-12-13): poclso
+  killed with SIGKILL after 4 s came back ("Reconnected!") with the buffer still managed;
+  `oberon-pocls-choose-server 'pocls` then gave a pocls for the same project.
 - `oberon-pocls-start-automatically` (default t): `eglot-ensure` from `oberon-mode-hook`.
 - `oberon-pocls-use-server-imenu` (default nil): when nil, `oberon-mode-hook` adds `imenu`
   to a buffer-local `eglot-stay-out-of`, so eglot never wraps
